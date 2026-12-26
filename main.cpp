@@ -9,9 +9,32 @@ std::map<std::string, std::string> Get(std::string s, std::string s1)
     }};
 };
 
-void Sleeping()
+void Sleeping(int i)
 {
-    std::this_thread::sleep_for(std::chrono::milliseconds(1 * 3000));
+    std::this_thread::sleep_for(std::chrono::milliseconds(1 * i));
+}
+
+void ShowMenuMinutes()
+{
+
+    bool isReady = false;
+
+    while (!isReady)
+    {
+
+        std::list<std::string> lists;
+
+        lists.push_back("10 Minutes");
+        lists.push_back("20 Minutes");
+        lists.push_back("30 Minutes");
+
+        for (auto l : lists)
+        {
+            std::cout << l << std::endl;
+        }
+
+        isReady = true;
+    }
 }
 
 void ContinuedMenu()
@@ -29,7 +52,7 @@ void ContinuedMenu()
 
         if (question.starts_with("Y"))
         {
-            std::cout << "Welcome User" << std::endl;
+            ShowMenuMinutes();
         }
 
         isReady = true;
@@ -50,8 +73,35 @@ bool showMenuId(std::string s)
 int main()
 {
 
+    int picked;
+    std::cout << "Enter A Number 10 - 20 - 30: " << std::endl;
+    std::cin >> picked;
+
+    switch (picked)
+    {
+    case 10:
+        std::cout << "You Have Chosen: " << picked << std::endl;
+        Sleeping(5000 * 2);
+        break;
+    case 20:
+        std::cout << "You Have Chosen: " << picked << std::endl;
+        Sleeping(10000 * 2);
+        break;
+    case 30:
+        std::cout << "You Have Chosen: " << picked << std::endl;
+        Sleeping(15000 * 2);
+        break;
+    default:
+        break;
+    }
+
     ContinuedMenu();
-    Sleeping();
+    Sleeping(1000);
+
+    for (auto TitleVersion : Get("v0.0.1", ""))
+    {
+        std::cout << TitleVersion.first << std::endl;
+    }
 
     for (auto s : Get("Welcome to Pomerdoro Timer", ""))
     {
