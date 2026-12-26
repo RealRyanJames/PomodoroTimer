@@ -70,6 +70,22 @@ bool showMenuId(std::string s)
     return true;
 }
 
+void WriteFiles()
+{
+    std::ofstream file;
+    time_t t;
+    time(&t);
+
+    file.open("main.timer.io", std::ios::app);
+
+    if (file.is_open())
+    {
+        file.write("You Completed Timer on:", 0);
+        file.write("\n", 0);
+        file.write(ctime(&t), 0);
+    }
+}
+
 int main()
 {
 
@@ -82,14 +98,17 @@ int main()
     case 10:
         std::cout << "You Have Chosen: " << picked << std::endl;
         Sleeping(5000 * 2);
+        WriteFiles();
         break;
     case 20:
         std::cout << "You Have Chosen: " << picked << std::endl;
         Sleeping(10000 * 2);
+        WriteFiles();
         break;
     case 30:
         std::cout << "You Have Chosen: " << picked << std::endl;
         Sleeping(15000 * 2);
+        WriteFiles();
         break;
     default:
         break;
