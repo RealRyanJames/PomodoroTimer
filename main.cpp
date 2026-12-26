@@ -14,6 +14,28 @@ void Sleeping(int i)
     std::this_thread::sleep_for(std::chrono::milliseconds(1 * i));
 }
 
+namespace Minutes
+{
+    void Get(int i)
+    {
+        std::this_thread::sleep_for(std::chrono::minutes(1 * i));
+    }
+}
+
+namespace CurentNow
+{
+
+    static void BaseTime()
+    {
+        time_t timerNow;
+        time(&timerNow);
+
+        Sleeping(1000);
+
+        std::cout << ctime(&timerNow) << std::endl;
+    }
+}
+
 void ShowMenuMinutes()
 {
 
@@ -97,17 +119,20 @@ int main()
     {
     case 10:
         std::cout << "You Have Chosen: " << picked << std::endl;
-        Sleeping(5000 * 2);
+        CurentNow::BaseTime();
+        Minutes::Get(5000 * 2);
         WriteFiles();
         break;
     case 20:
         std::cout << "You Have Chosen: " << picked << std::endl;
-        Sleeping(10000 * 2);
+        CurentNow::BaseTime();
+        Minutes::Get(10000 * 2);
         WriteFiles();
         break;
     case 30:
         std::cout << "You Have Chosen: " << picked << std::endl;
-        Sleeping(15000 * 2);
+        CurentNow::BaseTime();
+        Minutes::Get(15000 * 2);
         WriteFiles();
         break;
     default:
