@@ -1,4 +1,5 @@
 #include "Includes/Includes.h"
+#include <algorithm>
 
 std::map<std::string, std::string> Get(std::string s, std::string s1)
 {
@@ -108,6 +109,22 @@ void WriteFiles()
     }
 }
 
+int HalfTimings(int seconds)
+{
+
+    std::this_thread::sleep_for(std::chrono::minutes(1 * seconds));
+    return seconds;
+}
+
+template <typename B>
+
+B AskQuestions(B strStrings)
+{
+    std::transform(strStrings.begin(), strStrings.end(), strStrings.begin(), ::toupper);
+
+    return strStrings;
+}
+
 int main()
 {
 
@@ -115,26 +132,55 @@ int main()
     std::cout << "Enter A Number 10 - 20 - 30: " << std::endl;
     std::cin >> picked;
 
+    double half, half_1;
+
     switch (picked)
     {
     case 10:
         std::cout << "You Have Chosen: " << picked << std::endl;
         CurentNow::BaseTime();
         Minutes::Get(5000 * 2);
+        half = HalfTimings(5000 * 2);
+        half_1 = half / 2;
+
+        std::cout << AskQuestions<std::string>("Do You Want to Continue...")
+                  << std::endl;
         WriteFiles();
         break;
     case 20:
         std::cout << "You Have Chosen: " << picked << std::endl;
         CurentNow::BaseTime();
         Minutes::Get(10000 * 2);
+        half = HalfTimings(10000 * 2);
+        half_1 = half / 2;
+
+        if (half_1 != 0.0)
+        {
+
+            std::string s = AskQuestions<std::string>("Do You Want to Continue...");
+
+            std::cout << s << std::endl;
+        }
+
         WriteFiles();
         break;
     case 30:
         std::cout << "You Have Chosen: " << picked << std::endl;
         CurentNow::BaseTime();
         Minutes::Get(15000 * 2);
+
+        half = HalfTimings(15000 * 2);
+        half_1 = half / 2;
+
+        if (half_1 != 0.0)
+        {
+
+            std::cout << AskQuestions<std::string>("Do You Want to Continue...") << std::endl;
+        }
+
         WriteFiles();
         break;
+
     default:
         break;
     }
