@@ -10,6 +10,15 @@ std::map<std::string, std::string> Get(std::string s, std::string s1)
     }};
 };
 
+namespace BeepSound
+{
+
+    void BeepSounds()
+    {
+        Beep(750, 750);
+    }
+}
+
 void Sleeping(int i)
 {
     std::this_thread::sleep_for(std::chrono::milliseconds(1 * i));
@@ -153,8 +162,15 @@ int main()
         half = HalfTimings(5000 * 2);
         half_1 = half / 2;
 
-        std::cout << AskQuestions<std::string>("Do You Want to Continue...")
-                  << std::endl;
+        if (half_1 != 0.0)
+        {
+
+            std::string s = AskQuestions<std::string>("Do You Want to Continue...");
+
+            std::cout << s << std::endl;
+        }
+
+        BeepSound::BeepSounds();
         WriteFiles();
         break;
     case 20:
@@ -172,6 +188,7 @@ int main()
             std::cout << s << std::endl;
         }
 
+        BeepSound::BeepSounds();
         WriteFiles();
         break;
     case 30:
@@ -188,6 +205,7 @@ int main()
             std::cout << AskQuestions<std::string>("Do You Want to Continue...") << std::endl;
         }
 
+        BeepSound::BeepSounds();
         WriteFiles();
         break;
 
