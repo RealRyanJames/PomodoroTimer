@@ -1,5 +1,5 @@
-#include "Includes/Includes.h"
 #include <algorithm>
+#include "Structions/Structions.cpp"
 
 std::map<std::string, std::string> Get(std::string s, std::string s1)
 {
@@ -109,6 +109,14 @@ void WriteFiles()
     }
 }
 
+void ShowMenu()
+{
+    Placements place{};
+    place.Id = 1;
+    place.nameCommand = "Running Now...\n";
+    std::cout << place.nameCommand << std::endl;
+}
+
 int HalfTimings(int seconds)
 {
 
@@ -130,6 +138,8 @@ int main()
 
     int picked;
     std::cout << "Enter A Number 10 - 20 - 30: " << std::endl;
+    ShowMenu();
+
     std::cin >> picked;
 
     double half, half_1;

@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "Data_Types.dir\\Debug\\main.obj",
+            "outputs": [
+                "C:\\Users\\Ryan\\Documents\\PomodoroTimer\\windows\\Data_Types.dir\\Debug\\vc145.pdb",
+                "Data_Types.dir\\Debug\\"
+            ],
+            "requires": []
+        }
+    ]
+}

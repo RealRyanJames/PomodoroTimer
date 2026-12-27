@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\Ryan\Documents\PomodoroTimer\windows\CMakeFiles\097ac688f2d642b6bef903d060bf6107\generate.stamp.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{5C8DD8D9-648E-3B42-9341-49582A7699BA}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>
